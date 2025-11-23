@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - Pet Pulse Care Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: #ffffff;
+            color: #2d3436;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+       /* ------------------ NAVIGATION BAR ------------------ */
+        header {
+            width: 100%;
+            background: #2c3e50;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo img {
+            height: 55px;
+        }
+
+        .nav-logo h1 {
+            color: #fff;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 3px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #f1c40f;
+        }
+
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            width: 0%;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background: #f1c40f;
+            transition: .3s;
+            border-radius: 3px;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .appointment-btn {
+            padding: 10px 22px;
+            color: #fff;
+            background: #e74c3c;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .appointment-btn:hover {
+            background: #c0392b;
+        }
+
+        .menu-icon {
+            display: none;
+            font-size: 28px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* PAGE HEADER */
+        .page-header {
+            background: linear-gradient(135deg, rgba(22, 33, 62, 0.95), rgba(26, 26, 46, 0.9)), url('https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            padding: 120px 20px 80px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.95;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        /* APPOINTMENT SECTION */
+        .appointment-section {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        .appointment-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        /* APPOINTMENT FORM */
+        .appointment-form {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.08);
+            border: 1px solid #f0f0f0;
+        }
+
+        .appointment-form h2 {
+            font-size: 2.2rem;
+            color: #1a1a2e;
+            margin-bottom: 30px;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .appointment-form h2::after {
+            content: "";
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ffb703, #ffd93d);
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #1a1a2e;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #ffb703;
+            box-shadow: 0 0 0 3px rgba(255, 183, 3, 0.2);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1a2e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 16px;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .submit-btn {
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #ffd93d, #ffb703);
+            color: #1a1a2e;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 25px rgba(255, 217, 61, 0.4);
+            cursor: pointer;
+            display: inline-block;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #ffb703, #ffd93d);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(255, 217, 61, 0.5);
+        }
+
+        /* APPOINTMENT INFO */
+        .appointment-info {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.08);
+            border: 1px solid #f0f0f0;
+        }
+
+        .appointment-info h2 {
+            font-size: 2.2rem;
+            color: #1a1a2e;
+            margin-bottom: 30px;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .appointment-info h2::after {
+            content: "";
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ffb703, #ffd93d);
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        .service-list {
+            margin-bottom: 40px;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .service-item:hover {
+            background: #fff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ffb703, #ffd93d);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a1a2e;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .service-text h3 {
+            font-size: 1.3rem;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .service-text p {
+            color: #636e72;
+            line-height: 1.7;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .info-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #ffd93d;
+        }
+
+        .info-card p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card i {
+            color: #ffd93d;
+            width: 20px;
+        }
+
+        /* CALENDAR SECTION */
+        .calendar-section {
+            padding: 80px 20px;
+            background: #ffffff;
+        }
+
+        .calendar-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.08);
+            border: 1px solid #f0f0f0;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .calendar-header h2 {
+            font-size: 2rem;
+            color: #1a1a2e;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 15px;
+        }
+
+        .calendar-nav button {
+            width: 40px;
+            height: 40px;
+            background: #f8f9fa;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-nav button:hover {
+            background: #ffd93d;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+        }
+
+        .calendar-day {
+            text-align: center;
+            font-weight: 600;
+            color: #1a1a2e;
+            padding: 10px;
+        }
+
+        .calendar-date {
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .calendar-date:hover {
+            background: #f8f9fa;
+        }
+
+        .calendar-date.selected {
+            background: linear-gradient(135deg, #ffd93d, #ffb703);
+            color: #1a1a2e;
+            font-weight: 600;
+        }
+
+        .calendar-date.disabled {
+            color: #b2bec3;
+            cursor: not-allowed;
+        }
+
+        .calendar-date.disabled:hover {
+            background: transparent;
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .time-slot {
+            padding: 12px;
+            text-align: center;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .time-slot:hover {
+            background: #e9ecef;
+        }
+
+        .time-slot.selected {
+            background: linear-gradient(135deg, #ffd93d, #ffb703);
+            color: #1a1a2e;
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+        .modern-footer {
+            background: linear-gradient(135deg, #1a1a2e, #0f0f1e);
+            padding: 80px 20px 30px;
+            color: white;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-card h3,
+        .footer-card h4 {
+            margin-bottom: 25px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #ffd93d;
+        }
+
+        .footer-card p,
+        .footer-card ul li a {
+            color: #b2bec3;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .footer-card p {
+            line-height: 2;
+        }
+
+        .footer-card ul {
+            list-style: none;
+        }
+
+        .footer-card ul li {
+            margin: 12px 0;
+        }
+
+        .footer-card ul li a {
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-card ul li a:hover {
+            color: #ffd93d;
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-icons a:hover {
+            background: linear-gradient(135deg, #ffb703, #ffd93d);
+            color: #1a1a2e;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 217, 61, 0.3);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 1rem;
+            color: #b2bec3;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .appointment-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .page-header h1 {
+                font-size: 3rem;
+            }
+
+            .time-slots {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .menu-icon {
+                display: block;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .page-header p {
+                font-size: 1.1rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .appointment-form, .appointment-info {
+                padding: 40px 30px;
+            }
+
+            .time-slots {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .appointment-form, .appointment-info {
+                padding: 30px 20px;
+            }
+            
+            .service-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .time-slots {
+                grid-template-columns: 1fr;
+            }
+
+            .calendar-grid {
+                gap: 5px;
+            }
+
+            .calendar-date {
+                height: 40px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="image/petpulsecarehub.png" alt="Pet Pulse Care Hub Logo">
+                    <h1>Pet Pulse Care Hub</h1>
+                </div>
+
+                <i class="fas fa-bars menu-icon" onclick="toggleMenu()"></i>
+
+                <nav>
+                    <ul id="nav-menu">
+                        <li><a href="index.html"><i class="fa fa-home"></i> Home</a></li>
+                        <li><a href="shop.html"><i class="fa fa-shopping-cart"></i> Shop</a></li>
+                        <li><a href="services.html"><i class="fa fa-paw"></i> Services</a></li>
+                        <li><a href="about.html"><i class="fa fa-info-circle"></i> About</a></li>
+                        <li><a href="contact.html"><i class="fa fa-envelope"></i> Contact</a></li>
+                    </ul>
+                </nav>
+
+                <a href="book.html" class="appointment-btn" style="background: linear-gradient(135deg, #ffd93d, #ffb703); color: #1a1a2e;">Book Appointment</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Book an Appointment</h1>
+            <p>Schedule a visit with our expert pet care professionals for your furry friend's health and wellbeing</p>
+        </div>
+    </section>
+
+    <!-- APPOINTMENT SECTION -->
+    <section class="appointment-section">
+        <div class="container">
+            <div class="appointment-container">
+                <!-- Appointment Form -->
+                <div class="appointment-form">
+                    <h2>Schedule Your Visit</h2>
+                    <form id="appointmentForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="Enter your email address" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="petName">Pet's Name</label>
+                                <input type="text" id="petName" class="form-control" placeholder="Enter your pet's name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="petType">Pet Type</label>
+                                <select id="petType" class="form-control" required>
+                                    <option value="">Select pet type</option>
+                                    <option value="dog">Dog</option>
+                                    <option value="cat">Cat</option>
+                                    <option value="bird">Bird</option>
+                                    <option value="small-animal">Small Animal</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service">Service Required</label>
+                            <select id="service" class="form-control" required>
+                                <option value="">Select a service</option>
+                                <option value="veterinary-checkup">Veterinary Checkup</option>
+                                <option value="vaccination">Vaccination</option>
+                                <option value="grooming">Grooming</option>
+                                <option value="dental-care">Dental Care</option>
+                                <option value="surgery">Surgery</option>
+                                <option value="emergency">Emergency Care</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="date">Preferred Date</label>
+                                <input type="date" id="date" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="time">Preferred Time</label>
+                                <select id="time" class="form-control" required>
+                                    <option value="">Select time</option>
+                                    <option value="09:00">09:00 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="12:00">12:00 PM</option>
+                                    <option value="14:00">02:00 PM</option>
+                                    <option value="15:00">03:00 PM</option>
+                                    <option value="16:00">04:00 PM</option>
+                                    <option value="17:00">05:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Additional Notes</label>
+                            <textarea id="message" class="form-control" placeholder="Any special requirements or concerns about your pet..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">Book Appointment</button>
+                    </form>
+                </div>
+                
+                <!-- Appointment Info -->
+                <div class="appointment-info">
+                    <h2>Our Services</h2>
+                    <div class="service-list">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <div class="service-text">
+                                <h3>Veterinary Checkups</h3>
+                                <p>Comprehensive health examinations by our experienced veterinarians to ensure your pet's wellbeing.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-syringe"></i>
+                            </div>
+                            <div class="service-text">
+                                <h3>Vaccinations</h3>
+                                <p>Essential vaccinations to protect your pet from common diseases and ensure long-term health.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-bath"></i>
+                            </div>
+                            <div class="service-text">
+                                <h3>Grooming Services</h3>
+                                <p>Professional grooming including bathing, haircuts, nail trimming, and ear cleaning.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-tooth"></i>
+                            </div>
+                            <div class="service-text">
+                                <h3>Dental Care</h3>
+                                <p>Complete dental examinations, cleaning, and treatments to maintain your pet's oral health.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>Appointment Details</h3>
+                        <p><i class="fas fa-clock"></i> <strong>Operating Hours:</strong> Mon-Sat: 9:00 AM - 6:00 PM</p>
+                        <p><i class="fas fa-map-marker-alt"></i> <strong>Location:</strong> 123 Pet Street, Colombo, Sri Lanka</p>
+                        <p><i class="fas fa-phone"></i> <strong>Emergency Line:</strong> +94 77 123 4567 (24/7)</p>
+                        <p><i class="fas fa-exclamation-circle"></i> <strong>Note:</strong> Please arrive 10 minutes before your scheduled appointment time.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALENDAR SECTION -->
+    <section class="calendar-section">
+        <div class="container">
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <h2>Available Time Slots</h2>
+                    <div class="calendar-nav">
+                        <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                        <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                
+                <div class="calendar-grid" id="calendarDays">
+                    <!-- Calendar days will be generated by JavaScript -->
+                </div>
+                
+                <h3 style="margin-top: 40px; margin-bottom: 20px; color: #1a1a2e;">Available Time Slots for <span id="selectedDate">Today</span></h3>
+                <div class="time-slots" id="timeSlots">
+                    <!-- Time slots will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="modern-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-card">
+                    <h3>Pet Pulse Care Hub</h3>
+                    <p>Your trusted partner for premium pet food, accessories, healthcare & grooming services in Sri Lanka.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-card">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="shop.html"><i class="fas fa-chevron-right"></i> Shop</a></li>
+                        <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-card">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Pet Street, Colombo, Sri Lanka</p>
+                    <p><i class="fas fa-phone"></i> +94 77 123 4567</p>
+                    <p><i class="fas fa-envelope"></i> info@petpulsecarehub.com</p>
+                    <p><i class="fas fa-clock"></i> Mon - Sat: 9:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                © 2024 Pet Pulse Care Hub — All Rights Reserved | Designed with <i class="fas fa-heart" style="color: #ffd93d;"></i> for pets
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle mobile menu
+        function toggleMenu() {
+            const navMenu = document.getElementById("nav-menu");
+            navMenu.classList.toggle("active");
+            
+            // Update ARIA attributes for accessibility
+            const isExpanded = navMenu.classList.contains("active");
+            document.querySelector('.menu-icon').setAttribute('aria-expanded', isExpanded);
+        }
+
+        // Calendar functionality
+        let currentDate = new Date();
+        let selectedDate = new Date();
+
+        function renderCalendar() {
+            const calendarDays = document.getElementById('calendarDays');
+            calendarDays.innerHTML = '';
+            
+            // Add day headers
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            days.forEach(day => {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day';
+                dayElement.textContent = day;
+                calendarDays.appendChild(dayElement);
+            });
+            
+            // Get first day of month and number of days
+            const firstDay = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1).getDay();
+            const daysInMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).getDate();
+            
+            // Add empty cells for days before the first day of the month
+            for (let i = 0; i < firstDay; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'calendar-date disabled';
+                calendarDays.appendChild(emptyCell);
+            }
+            
+            // Add days of the month
+            for (let i = 1; i <= daysInMonth; i++) {
+                const dateElement = document.createElement('div');
+                dateElement.className = 'calendar-date';
+                dateElement.textContent = i;
+                
+                const cellDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), i);
+                
+                // Check if this date is selected
+                if (cellDate.toDateString() === selectedDate.toDateString()) {
+                    dateElement.classList.add('selected');
+                }
+                
+                // Disable past dates
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                if (cellDate < today) {
+                    dateElement.classList.add('disabled');
+                } else {
+                    dateElement.addEventListener('click', () => {
+                        selectedDate = cellDate;
+                        renderCalendar();
+                        updateTimeSlots();
+                    });
+                }
+                
+                calendarDays.appendChild(dateElement);
+            }
+            
+            // Update selected date display
+            document.getElementById('selectedDate').textContent = selectedDate.toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            // Update form date field
+            document.getElementById('date').value = selectedDate.toISOString().split('T')[0];
+        }
+
+        function updateTimeSlots() {
+            const timeSlotsContainer = document.getElementById('timeSlots');
+            timeSlotsContainer.innerHTML = '';
+            
+            const timeSlots = [
+                '09:00', '10:00', '11:00', '12:00',
+                '14:00', '15:00', '16:00', '17:00'
+            ];
+            
+            timeSlots.forEach(time => {
+                const timeSlot = document.createElement('div');
+                timeSlot.className = 'time-slot';
+                timeSlot.textContent = formatTime(time);
+                
+                timeSlot.addEventListener('click', () => {
+                    // Remove selected class from all time slots
+                    document.querySelectorAll('.time-slot').forEach(slot => {
+                        slot.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked time slot
+                    timeSlot.classList.add('selected');
+                    
+                    // Update form time field
+                    document.getElementById('time').value = time;
+                });
+                
+                timeSlotsContainer.appendChild(timeSlot);
+            });
+        }
+
+        function formatTime(time) {
+            const [hours, minutes] = time.split(':');
+            const hour = parseInt(hours);
+            const ampm = hour >= 12 ? 'PM' : 'AM';
+            const formattedHour = hour % 12 || 12;
+            return `${formattedHour}:${minutes} ${ampm}`;
+        }
+
+        // Initialize calendar
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCalendar();
+            updateTimeSlots();
+            
+            // Calendar navigation
+            document.getElementById('prevMonth').addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() - 1);
+                renderCalendar();
+            });
+            
+            document.getElementById('nextMonth').addEventListener('click', () => {
+                currentDate.setMonth(currentDate.getMonth() + 1);
+                renderCalendar();
+            });
+            
+            // Form submission
+            document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const petName = document.getElementById('petName').value;
+                const service = document.getElementById('service').value;
+                const date = document.getElementById('date').value;
+                const time = document.getElementById('time').value;
+                
+                // In a real implementation, you would send this data to a server
+                alert(`Thank you ${name}! Your appointment for ${petName} (${service}) has been scheduled for ${date} at ${formatTime(time)}. We'll send a confirmation to your email.`);
+                
+                // Reset form
+                this.reset();
+                
+                // Reset calendar selection
+                selectedDate = new Date();
+                renderCalendar();
+                updateTimeSlots();
+            });
+        });
+
+        // Add scroll animation for elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all service items and form elements
+            document.querySelectorAll('.service-item, .appointment-form, .appointment-info, .calendar-container').forEach(element => {
+                element.style.opacity = 0;
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Pet Pulse Care Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: #ffffff;
+            color: #2d3436;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* ------------------ NAVIGATION BAR ------------------ */
+        header {
+            width: 100%;
+            background: #2c3e50;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            padding: 15px 20px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo img {
+            height: 55px;
+        }
+
+        .nav-logo h1 {
+            color: #fff;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 3px;
+        }
+
+        nav ul li a:hover {
+            color: #f1c40f;
+        }
+
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            width: 0%;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background: #f1c40f;
+            transition: .3s;
+            border-radius: 3px;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .appointment-btn {
+            padding: 10px 22px;
+            color: #fff;
+            background: #e74c3c;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .appointment-btn:hover {
+            background: #c0392b;
+        }
+
+        /* PAGE HEADER */
+        .page-header {
+            background: linear-gradient(135deg, rgba(22, 33, 62, 0.95), rgba(26, 26, 46, 0.9)), url('https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            padding: 120px 20px 80px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.95;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        /* ABOUT SECTION */
+        .about-section {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-content {
+            padding: 20px;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            color: #1a1a2e;
+            margin-bottom: 25px;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            padding-bottom: 15px;
+            text-transform: capitalize;
+        }
+
+        .about-content h2::after {
+            content: "";
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ffb703, #ffd93d);
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        .about-content p {
+            color: #636e72;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .highlight-text {
+            background: linear-gradient(135deg, #ffb703, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+        }
+
+        /* MISSION SECTION */
+        .mission-section {
+            padding: 100px 20px;
+            background: #ffffff;
+        }
+
+        .mission-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .mission-card {
+            background: white;
+            padding: 50px 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.08);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #f0f0f0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ffb703, #ffd93d);
+            transform: scaleX(0);
+            transition: transform 0.5s ease;
+        }
+
+        .mission-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .mission-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.12);
+        }
+
+        .mission-card i {
+            font-size: 60px;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, #ffb703, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .mission-card h3 {
+            margin-bottom: 18px;
+            font-size: 1.6rem;
+            color: #1a1a2e;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .mission-card p {
+            color: #636e72;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* VALUES SECTION */
+        .values-section {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .value-item {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            text-align: center;
+            border-left: 5px solid #ffd93d;
+        }
+
+        .value-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .value-item h4 {
+            font-size: 1.4rem;
+            color: #1a1a2e;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .value-item p {
+            color: #636e72;
+            line-height: 1.7;
+        }
+
+        /* TIMELINE SECTION */
+        .timeline-section {
+            padding: 100px 20px;
+            background: #ffffff;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: linear-gradient(to bottom, #ffb703, #ffd93d);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        .timeline-content h3 {
+            font-size: 1.5rem;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .timeline-content .date {
+            color: #ffb703;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .timeline-content p {
+            color: #636e72;
+            line-height: 1.7;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background: #ffd93d;
+            top: 30px;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px white, 0 0 0 6px #ffd93d;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            left: -10px;
+            background: #ffd93d;
+            top: 30px;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px white, 0 0 0 6px #ffd93d;
+        }
+
+        /* TEAM SECTION */
+        .team-section {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+        }
+
+        .team-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+        }
+
+        .team-img {
+            height: 280px;
+            background: linear-gradient(135deg, #ffb703, #ffd93d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .team-info {
+            padding: 30px;
+        }
+
+        .team-info h3 {
+            font-size: 1.4rem;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .team-info p {
+            color: #636e72;
+            margin-bottom: 15px;
+        }
+
+        /* FOOTER */
+        .modern-footer {
+            background: linear-gradient(135deg, #1a1a2e, #0f0f1e);
+            padding: 80px 20px 30px;
+            color: white;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-card h3,
+        .footer-card h4 {
+            margin-bottom: 25px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #ffd93d;
+        }
+
+        .footer-card p,
+        .footer-card ul li a {
+            color: #b2bec3;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .footer-card p {
+            line-height: 2;
+        }
+
+        .footer-card ul {
+            list-style: none;
+        }
+
+        .footer-card ul li {
+            margin: 12px 0;
+        }
+
+        .footer-card ul li a {
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-card ul li a:hover {
+            color: #ffd93d;
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-icons a:hover {
+            background: linear-gradient(135deg, #ffb703, #ffd93d);
+            color: #1a1a2e;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 217, 61, 0.3);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 1rem;
+            color: #b2bec3;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .page-header h1 {
+                font-size: 3rem;
+            }
+
+            .timeline::before {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content::after,
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: 21px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .menu-icon {
+                display: block;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .page-header p {
+                font-size: 1.1rem;
+            }
+
+            .mission-container,
+            .values-grid,
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .about-content h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="image/petpulsecarehub.png" alt="Pet Pulse Care Hub Logo">
+                    <h1>Pet Pulse Care Hub</h1>
+                </div>
+
+                <i class="fas fa-bars menu-icon" onclick="toggleMenu()"></i>
+
+                <nav>
+                    <ul id="nav-menu">
+                        <li><a href="index.html"><i class="fa fa-home"></i> Home</a></li>
+                        <li><a href="shop.html"><i class="fa fa-shopping-cart"></i> Shop</a></li>
+                        <li><a href="services.html"><i class="fa fa-paw"></i> Services</a></li>
+                        <li><a href="about.html" style="color: #ffd93d;"><i class="fa fa-info-circle"></i> About</a></li>
+                        <li><a href="contact.html"><i class="fa fa-envelope"></i> Contact</a></li>
+                    </ul>
+                </nav>
+
+                <a href="book.html" class="appointment-btn">Book Appointment</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+        <div class="container">
+            <h1>About Us</h1>
+            <p>Discover our journey, mission, and commitment to providing exceptional care for your beloved pets</p>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=800&q=80" alt="Pet Pulse Care Hub Team">
+                </div>
+                <div class="about-content">
+                    <h2>Pet Pulse Care Hub</h2>
+                    <p>The <span class="highlight-text">Pet Pulse Care Hub</span> has been the pioneer in pet care since our establishment in 1993, when we first introduced the concept of pet care and created a pet market in Sri Lanka. Since then, we have been growing the pet industry in Sri Lanka, offering supplies for all kinds of animals, including small animals, dogs, and cats, and instructing pet owners on how to give their best friend the finest care possible.</p>
+                    <p>We offer a premium product line that includes globally recognized brands that are always associated with excellence. We can meet all of your pet's everyday requirements, from food and accessories to beds and toys. Because of their superior quality and international origins, these products have been giving our consumers genuine value for their money over the years, even though their price range is a little higher.</p>
+                    <p>We also carry a more economical range to suit different budgets, and continue to expand this range in order to make pet care more affordable to a wider reach of the pet-loving population.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MISSION SECTION -->
+    <section class="mission-section">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; color: #1a1a2e; margin-bottom: 50px; font-family: 'Montserrat', sans-serif;">Our Mission & Vision</h2>
+            
+            <div class="mission-container">
+                <div class="mission-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Our Mission</h3>
+                    <p>To provide exceptional pet care products and services that enhance the health, happiness, and wellbeing of pets while building lasting relationships with pet owners through trust, education, and outstanding customer service.</p>
+                </div>
+                
+                <div class="mission-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Our Vision</h3>
+                    <p>To be Sri Lanka's most trusted and comprehensive pet care provider, setting the standard for quality products, professional services, and compassionate care for all pets and their families.</p>
+                </div>
+                
+                <div class="mission-card">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h3>Our Values</h3>
+                    <p>Compassion, integrity, excellence, and innovation guide everything we do. We treat every pet as if they were our own and every customer as part of our extended family.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUES SECTION -->
+    <section class="values-section">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; color: #1a1a2e; margin-bottom: 50px; font-family: 'Montserrat', sans-serif;">Our Core Values</h2>
+            
+            <div class="values-grid">
+                <div class="value-item">
+                    <h4>Quality Assurance</h4>
+                    <p>We source only the highest quality products from trusted brands worldwide, ensuring your pets receive the best care possible.</p>
+                </div>
+                
+                <div class="value-item">
+                    <h4>Expert Knowledge</h4>
+                    <p>Our team consists of pet care experts with years of experience in animal health, nutrition, and behavior.</p>
+                </div>
+                
+                <div class="value-item">
+                    <h4>Customer Education</h4>
+                    <p>We believe in empowering pet owners with knowledge to make informed decisions about their pets' wellbeing.</p>
+                </div>
+                
+                <div class="value-item">
+                    <h4>Community Focus</h4>
+                    <p>We actively support local animal welfare organizations and promote responsible pet ownership in our community.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE SECTION -->
+    <section class="timeline-section">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; color: #1a1a2e; margin-bottom: 50px; font-family: 'Montserrat', sans-serif;">Our Journey</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="date">1993</span>
+                        <h3>Foundation</h3>
+                        <p>Pet Pulse Care Hub was established, introducing the concept of professional pet care to Sri Lanka and creating the country's first dedicated pet market.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="date">1998</span>
+                        <h3>Expansion</h3>
+                        <p>Expanded our product range to include international premium brands, setting new standards for pet care quality in Sri Lanka.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="date">2005</span>
+                        <h3>Service Diversification</h3>
+                        <p>Introduced professional grooming and veterinary services, becoming a comprehensive pet care destination.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="date">2015</span>
+                        <h3>Digital Presence</h3>
+                        <p>Launched our e-commerce platform, making our premium products accessible to pet owners across Sri Lanka.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="date">2023</span>
+                        <h3>30 Years of Excellence</h3>
+                        <p>Celebrating three decades of serving Sri Lanka's pet community with unwavering commitment to quality and care.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM SECTION -->
+    <section class="team-section">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; color: #1a1a2e; margin-bottom: 50px; font-family: 'Montserrat', sans-serif;">Meet Our Team</h2>
+            
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-img">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3>Dr. Anura Perera</h3>
+                        <p>Head Veterinarian</p>
+                        <p>With over 20 years of experience in veterinary medicine, Dr. Perera leads our team of dedicated professionals.</p>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-img">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3>Nimali Fernando</h3>
+                        <p>Operations Manager</p>
+                        <p>Ensuring our daily operations run smoothly and our customers receive the best possible service experience.</p>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-img">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                    <div class="team-info">
+                        <h3>Kamal Silva</h3>
+                        <p>Head Groomer</p>
+                        <p>Certified master groomer with specialized training in breed-specific styling and pet comfort techniques.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="modern-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-card">
+                    <h3>Pet Pulse Care Hub</h3>
+                    <p>Your trusted partner for premium pet food, accessories, healthcare & grooming services in Sri Lanka.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-card">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="shop.html"><i class="fas fa-chevron-right"></i> Shop</a></li>
+                        <li><a href="services.html"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-card">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Pet Street, Colombo, Sri Lanka</p>
+                    <p><i class="fas fa-phone"></i> +94 77 123 4567</p>
+                    <p><i class="fas fa-envelope"></i> info@petpulsecarehub.com</p>
+                    <p><i class="fas fa-clock"></i> Mon - Sat: 9:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                © 2024 Pet Pulse Care Hub — All Rights Reserved | Designed with <i class="fas fa-heart" style="color: #ffd93d;"></i> for pets
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle mobile menu
+        function toggleMenu() {
+            const navMenu = document.getElementById("nav-menu");
+            navMenu.classList.toggle("active");
+            
+            // Update ARIA attributes for accessibility
+            const isExpanded = navMenu.classList.contains("active");
+            document.querySelector('.menu-icon').setAttribute('aria-expanded', isExpanded);
+        }
+
+        // Add scroll animation for elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all cards and timeline items
+            document.querySelectorAll('.mission-card, .value-item, .timeline-content, .team-card').forEach(element => {
+                element.style.opacity = 0;
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>

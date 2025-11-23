@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surathala Pet Care - Premium Pet Products & Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ------------------ NAVIGATION BAR ------------------ */
+        header {
+            width: 100%;
+            background: #2c3e50;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo img {
+            height: 55px;
+        }
+
+        .nav-logo h1 {
+            color: #fff;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 3px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #f1c40f;
+        }
+
+        nav ul li a::after {
+            content: "";
+            position: absolute;
+            width: 0%;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background: #f1c40f;
+            transition: .3s;
+            border-radius: 3px;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .appointment-btn {
+            padding: 10px 22px;
+            color: #fff;
+            background: #e74c3c;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .appointment-btn:hover {
+            background: #c0392b;
+        }
+
+        .menu-icon {
+            display: none;
+            font-size: 28px;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Mobile Nav */
+        @media (max-width: 768px) {
+            nav ul {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: #2c3e50;
+                flex-direction: column;
+                text-align: center;
+                display: none;
+                padding: 20px 0;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav ul li {
+                margin: 12px 0;
+            }
+
+            .menu-icon {
+                display: block;
+            }
+
+            .appointment-btn {
+                display: none;
+            }
+        }
+
+        /* ------------------ HERO SECTION ------------------ */
+        .hero {
+            background: linear-gradient(rgba(44,62,80,0.7), rgba(44,62,80,0.9)), url('https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 110px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            width: 70%;
+            margin: auto;
+            margin-bottom: 25px;
+        }
+
+        .cta-button {
+            background: #e74c3c;
+            padding: 12px 28px;
+            border-radius: 25px;
+            color: white;
+            font-weight: 600;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .cta-button:hover {
+            background: #c0392b;
+        }
+
+        /* ------------------ DOG FOOD PRODUCTS SECTION ------------------ */
+        .dogfood-section {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: #2c3e50;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: "";
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: #3498db;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .column {
+            width: calc(25% - 20px);
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: .3s;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .column:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .column img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .column h2 {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            color: #2c3e50;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .column p {
+            color: #777;
+            margin: 10px 0 20px;
+        }
+
+        .column a {
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border-radius: 20px;
+            text-decoration: none;
+            transition: .3s;
+            display: inline-block;
+        }
+
+        .column a:hover {
+            background: #2980b9;
+        }
+
+        @media (max-width: 992px) {
+            .column {
+                width: calc(50% - 20px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .column {
+                width: 100%;
+            }
+        }
+
+        /* ------------------ MODERN FOOTER ------------------ */
+        .modern-footer {
+            background: linear-gradient(135deg, #1e2a38, #2c3e50);
+            padding: 60px 20px 25px;
+            color: white;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 35px;
+        }
+
+        .footer-card h3,
+        .footer-card h4 {
+            margin-bottom: 15px;
+        }
+
+        .footer-card p,
+        .footer-card ul li a {
+            color: #dcdcdc;
+            font-size: 0.95rem;
+        }
+
+        .footer-card ul {
+            list-style: none;
+        }
+
+        .footer-card ul li {
+            margin: 8px 0;
+        }
+
+        .footer-card ul li a {
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .footer-card ul li a:hover {
+            color: #f1c40f;
+        }
+
+        .social-icons a {
+            font-size: 22px;
+            margin-right: 15px;
+            color: white;
+            transition: .3s;
+        }
+
+        .social-icons a:hover {
+            color: #f1c40f;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ================= NAVIGATION BAR ================= -->
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="image/petpulsecarehub.png" alt="Pet Pulse Care Hub Logo">
+                    <h1>Pet Pulse Care Hub</h1>
+                </div>
+
+                <i class="fas fa-bars menu-icon" onclick="toggleMenu()"></i>
+
+                <nav>
+                            <ul id="nav-menu">
+                    <li><a href="Home.html"><i class="fa fa-home"></i> Home</a></li>
+                    <li><a href="surathala.html"><i class="fa fa-shopping-cart"></i> Shop</a></li>
+                    <li><a href="service.html"><i class="fa fa-paw"></i> Services</a></li>
+                    <li><a href="aboutus.html"><i class="fa fa-info-circle"></i> About</a></li>
+                    <li><a href="contact.html"><i class="fa fa-envelope"></i> Contact</a></li>
+                </ul>
+                </nav>
+
+                <a href="#" class="appointment-btn">Book Appointment</a>
+            </div>
+        </div>
+    </header>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("nav-menu").classList.toggle("active");
+        }
+    </script>
+
+  
+    <!-- ================= DOG FOOD PRODUCTS SECTION ================= -->
+    <section class="dogfood-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Premium Dog Food</h2>
+                <p>High-quality nutrition for your furry friends</p>
+            </div>
+
+            <div class="row">
+                <div class="column">
+                    <img src="Catogary/dogfood1.jpg" alt="Premium Dog Food">
+                    <h2>Premium Dog Food</h2>
+                    <p>Complete nutrition for adult dogs</p>
+                    <a href=Details.html>Shop Now</a>
+                </div>
+
+                <div class="column">
+                    <img src="Catogary/dogfood2.jpg" alt="Alpha Dogs">
+                    <h2>Alpha Dogs</h2>
+                    <p>High-protein formula for active dogs</p>
+                    <a href="https://mypets.lk/collections/dog-food-dry">Shop Now</a>
+                </div>
+
+                <div class="column">
+                    <img src="Catogary/doogfood3.jpg" alt="Extra Salmon Dog Food">
+                    <h2>Extra Salmon Dog Food</h2>
+                    <p>Rich in omega-3 for healthy skin & coat</p>
+                    <a href="https://mypets.lk/collections/dog-food-dry">Shop Now</a>
+                </div>
+
+                <div class="column">
+                    <img src="Catogary/dogfood4.jpg" alt="Puppy Starter">
+                    <h2>Puppy Starter (Mother & Baby)</h2>
+                    <p>Special formula for puppies and nursing mothers</p>
+                    <a href="https://mypets.lk/collections/dog-food-dry">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MODERN FOOTER ================= -->
+    <footer class="modern-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-card">
+                    <h3>Surathala Pet Care</h3>
+                    <p>Your trusted partner for premium pet food, accessories, healthcare & grooming.</p>
+                </div>
+
+                <div class="footer-card">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-card">
+                    <h4>Contact</h4>
+                    <p><i class="fa fa-map-marker"></i> Matara, Sri Lanka</p>
+                    <p><i class="fa fa-phone"></i> +94 77 123 4567</p>
+                    <p><i class="fa fa-envelope"></i> info@surathalapetcare.com</p>
+                </div>
+
+                <div class="footer-card">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                © 2024 Surathala Pet Care — All Rights Reserved
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
